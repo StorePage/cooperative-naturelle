@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooperative Naturelle Souss | Huile d'Argan, Amlou, Miel – Agadir, Maroc</title>
+
+  <!-- SEO META -->
+  <meta name="description" content="Coopérative de produits naturels authentiques du Souss-Massa : Huile d'Argan BIO, Amlou artisanal, Miels pure fleurs, Safran, Ghassoul. Livraison Agadir et Maroc." />
+  <meta name="keywords" content="huile argan, amlou, miel souss, safran maroc, ghassoul, produits naturels agadir, coopérative souss massa, cosmétiques bio maroc" />
+  <meta name="author" content="Cooperative Naturelle Souss" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cooperative-naturelle-souss.ma" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cooperative Naturelle Souss | Produits Authentiques du Maroc" />
+  <meta property="og:description" content="Huile d'Argan, Amlou, Miels purs et cosmétiques naturels directement de la coopérative du Souss-Massa." />
+  <meta property="og:url" content="https://cooperative-naturelle-souss.ma" />
+  <meta property="og:locale" content="fr_MA" />
+  <meta property="og:locale:alternate" content="ar_MA" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- JSON-LD LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Coopérative Naturelle Souss",
+    "description": "Coopérative de produits naturels authentiques : Huile d'Argan BIO, Amlou artisanal, Miels purs, Safran, Ghassoul.",
+    "url": "https://cooperative-naturelle-souss.ma",
+    "telephone": "+212633548605",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Route de l'Université",
+      "addressLocality": "Agadir",
+      "addressRegion": "Souss-Massa",
+      "postalCode": "80000",
+      "addressCountry": "MA"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 30.4278,
+      "longitude": -9.5981
+    },
+    "openingHours": "Mo-Sa 08:00-20:00",
+    "priceRange": "$$",
+    "image": "https://cooperative-naturelle-souss.ma/og-image.jpg"
+  }
+  </script>
+
+<style>
+/* ============================================================
+   VARIABLES & RESET
+   ============================================================ */
+:root {
+  --bg:        #060e09;
+  --bg2:       #0b1a10;
+  --emerald:   #10b981;
+  --emerald-d: #059669;
+  --emerald-l: #34d399;
+  --gold:      #d4a843;
+  --gold-l:    #f0c96a;
+  --cream:     #f5f0e8;
+  --white:     #ffffff;
+  --text:      #e8f0eb;
+  --text-m:    #9ab8a2;
+  --glass-bg:  rgba(16, 185, 129, 0.06);
+  --glass-br:  rgba(16, 185, 129, 0.15);
+  --card-bg:   rgba(11, 26, 16, 0.75);
+  --radius:    16px;
+  --radius-lg: 24px;
+  --shadow:    0 8px 40px rgba(0,0,0,0.5);
+  --trans:     all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-lang="ar"] { font-family: 'Amiri', serif; direction: rtl; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--emerald-d); border-radius: 3px; }
+
+/* ============================================================
+   ANIMATED BACKGROUND
+   ============================================================ */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.blob-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.18;
+  animation: blobFloat linear infinite;
+}
+.blob:nth-child(1) { width:500px;height:500px;background:radial-gradient(circle,#10b981,transparent);top:-10%;left:-5%;animation-duration:22s; }
+.blob:nth-child(2) { width:400px;height:400px;background:radial-gradient(circle,#d4a843,transparent);top:30%;right:-8%;animation-duration:28s;animation-delay:-8s; }
+.blob:nth-child(3) { width:600px;height:600px;background:radial-gradient(circle,#059669,transparent);bottom:-15%;left:20%;animation-duration:35s;animation-delay:-15s; }
+.blob:nth-child(4) { width:300px;height:300px;background:radial-gradient(circle,#f0c96a,transparent);top:60%;left:40%;animation-duration:20s;animation-delay:-5s; }
+
+@keyframes blobFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(30px, -40px) scale(1.08); }
+  50%  { transform: translate(-20px, 30px) scale(0.95); }
+  75%  { transform: translate(40px, 20px) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 5%;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(6, 14, 9, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-br);
+  transition: var(--trans);
+}
+nav.scrolled {
+  background: rgba(6, 14, 9, 0.85);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--emerald), var(--gold));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.nav-logo-text { font-family: 'Amiri', serif; }
+.nav-logo-text strong { display: block; font-size: 1rem; color: var(--white); line-height: 1.1; }
+.nav-logo-text span { font-size: 0.7rem; color: var(--gold); letter-spacing: 1px; }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-m);
+  letter-spacing: 0.5px;
+  transition: var(--trans);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--emerald), var(--gold));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.lang-toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: 30px;
+  padding: 3px;
+}
+.lang-btn {
+  padding: 4px 12px;
+  border-radius: 24px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-m);
+  transition: var(--trans);
+}
+.lang-btn.active {
+  background: var(--emerald);
+  color: white;
+}
+
+.cart-btn {
+  position: relative;
+  width: 44px; height: 44px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text);
+  font-size: 1rem;
+  transition: var(--trans);
+}
+.cart-btn:hover { background: var(--emerald); border-color: var(--emerald); }
+.cart-badge {
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 20px; height: 20px;
+  background: var(--gold);
+  border-radius: 50%;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  display: none;
+}
+.cart-badge.visible { display: flex; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: var(--trans);
+}
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: rgba(6,14,9,0.97);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  padding: 24px 5%;
+  border-bottom: 1px solid var(--glass-br);
+  flex-direction: column;
+  gap: 20px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 1rem;
+  color: var(--text-m);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--glass-br);
+}
+.mobile-menu a:last-child { border-bottom: none; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+/* Hero : grille 2 colonnes — image TOUJOURS physiquement à droite */
+#hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr min(440px, 42vw);
+  align-items: center;
+  gap: 48px;
+  padding: 120px 5% 80px;
+  overflow: hidden;
+  /* Force LTR sur la grille : col-1=texte(gauche), col-2=image(droite) */
+  /* même en mode AR/RTL l'image reste à droite physiquement             */
+  direction: ltr;
+}
+.hero-content {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: 100%;
+}
+.hero-image-float {
+  grid-column: 2;
+  grid-row: 1;
+}
+/* Rétablir le RTL uniquement à l'intérieur de la colonne texte */
+[dir="rtl"] .hero-content {
+  direction: rtl;
+  text-align: right;
+}
+[dir="rtl"] .hero-cta   { flex-direction: row-reverse; }
+[dir="rtl"] .hero-stats { direction: rtl; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: 30px;
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  color: var(--emerald-l);
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.hero-badge i { font-size: 0.7rem; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
+.hero-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.hero-title .gradient-text {
+  background: linear-gradient(135deg, var(--emerald-l), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-m);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 580px;
+}
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-d));
+  color: white;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: var(--trans);
+  box-shadow: 0 4px 20px rgba(16,185,129,0.35);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(16,185,129,0.5);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--glass-br);
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--trans);
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover {
+  border-color: var(--emerald);
+  color: var(--emerald-l);
+  background: rgba(16,185,129,0.08);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 500px;
+}
+.stat-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius);
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+.stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--emerald-l), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-m);
+  letter-spacing: 0.5px;
+}
+
+.hero-image-float {
+  /* Élément de grille — plus de position:absolute — RTL-proof à 100% */
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 30%, rgba(16,185,129,0.2), transparent);
+  border: 2px solid var(--glass-br);
+  box-shadow: 0 0 80px rgba(16,185,129,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: heroFloat 6s ease-in-out infinite;
+  /* image elle-même ne doit jamais être retournée */
+  direction: ltr;
+}
+.hero-image-float img {
+  width: 85%;
+  height: 85%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: saturate(1.2);
+}
+
+@keyframes heroFloat {
+  0%,100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-15px) rotate(1deg); }
+}
+
+/* ============================================================
+   SECTION WRAPPER
+   ============================================================ */
+section { position: relative; z-index: 1; }
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--white);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-m);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+.section-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.section-line::before, .section-line::after {
+  content: '';
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, var(--emerald));
+}
+.section-line::after { background: linear-gradient(90deg, var(--emerald), transparent); }
+.section-line i { color: var(--gold); font-size: 0.8rem; }
+
+/* ============================================================
+   SHOP SECTION
+   ============================================================ */
+#boutique { padding: 100px 5%; }
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+.filter-tab {
+  padding: 8px 22px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--glass-br);
+  background: var(--glass-bg);
+  color: var(--text-m);
+  transition: var(--trans);
+  backdrop-filter: blur(8px);
+}
+.filter-tab:hover { border-color: var(--emerald); color: var(--emerald-l); }
+.filter-tab.active {
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-d));
+  border-color: var(--emerald);
+  color: white;
+  box-shadow: 0 4px 15px rgba(16,185,129,0.3);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: var(--trans);
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.product-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.35s, border-color 0.35s;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(16,185,129,0.4);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(16,185,129,0.1);
+}
+
+.product-img-wrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(212,168,67,0.06));
+}
+.product-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  filter: saturate(1.1);
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.07); }
+
+.product-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.badge-huiles  { background: rgba(16,185,129,0.85); color: white; }
+.badge-miels   { background: rgba(212,168,67,0.85); color: #060e09; }
+.badge-amlou   { background: rgba(139,90,43,0.85); color: white; }
+.badge-cosm    { background: rgba(236,72,153,0.75); color: white; }
+.badge-alim    { background: rgba(59,130,246,0.8); color: white; }
+
+.product-fav {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(6,14,9,0.6);
+  border: 1px solid var(--glass-br);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-m);
+  font-size: 0.85rem;
+  transition: var(--trans);
+  backdrop-filter: blur(8px);
+}
+.product-fav:hover, .product-fav.active { color: #f43f5e; border-color: #f43f5e; }
+
+.product-body { padding: 20px; }
+.product-cat {
+  font-size: 0.7rem;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.product-name {
+  font-family: 'Amiri', serif;
+  font-size: 1.15rem;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.product-desc {
+  font-size: 0.8rem;
+  color: var(--text-m);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.product-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--emerald-l), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.product-price sub {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-m);
+  -webkit-text-fill-color: var(--text-m);
+}
+.add-to-cart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-d));
+  color: white;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: var(--trans);
+  box-shadow: 0 4px 15px rgba(16,185,129,0.25);
+}
+.add-to-cart:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(16,185,129,0.45);
+}
+.add-to-cart.added {
+  background: linear-gradient(135deg, var(--gold), #b8860b);
+}
+
+/* ============================================================
+   CART PANEL
+   ============================================================ */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+.cart-panel {
+  position: fixed;
+  top: 0; right: -480px;
+  width: min(480px, 100vw);
+  height: 100vh;
+  background: rgba(6,14,9,0.97);
+  border-left: 1px solid var(--glass-br);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+}
+.cart-panel.open { right: 0; }
+
+.cart-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--glass-br);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cart-header h2 {
+  font-family: 'Amiri', serif;
+  font-size: 1.4rem;
+  color: var(--white);
+}
+.cart-header h2 span { color: var(--emerald-l); font-size: 0.9rem; font-family: 'Outfit', sans-serif; }
+.cart-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text);
+  font-size: 1rem;
+  transition: var(--trans);
+}
+.cart-close:hover { background: #f43f5e; border-color: #f43f5e; }
+
+.cart-items {
+  flex: 1;
+  min-height: 0;        /* ← permet à flex:1 de rétrécir quand le footer apparaît */
+  overflow-y: auto;
+  padding: 16px;
+}
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+  color: var(--text-m);
+}
+.cart-empty i { font-size: 3rem; color: var(--glass-br); }
+.cart-empty p { font-size: 0.95rem; }
+
+.cart-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from { opacity:0; transform: translateX(20px); } to { opacity:1; transform: translateX(0); } }
+
+.cart-item-img {
+  width: 60px; height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+.cart-item-price {
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.qty-btn {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: rgba(16,185,129,0.15);
+  border: 1px solid var(--glass-br);
+  color: var(--emerald-l);
+  font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--trans);
+}
+.qty-btn:hover { background: var(--emerald); border-color: var(--emerald); color: white; }
+.qty-num { font-size: 0.88rem; font-weight: 700; color: var(--white); min-width: 20px; text-align: center; }
+.cart-item-del {
+  color: var(--text-m);
+  font-size: 0.85rem;
+  transition: var(--trans);
+  padding: 4px;
+}
+.cart-item-del:hover { color: #f43f5e; }
+
+.cart-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--glass-br);
+  background: rgba(6,14,9,0.5);
+  flex-shrink: 0;       /* ← ne jamais réduire/masquer le footer */
+}
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.cart-total-label { font-size: 0.9rem; color: var(--text-m); }
+.cart-total-val {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--emerald-l), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.cart-actions { display: flex; flex-direction: column; gap: 10px; }
+.cart-actions button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: var(--trans);
+}
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+}
+.btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
+.btn-pdf {
+  background: linear-gradient(135deg, var(--gold), #b8860b);
+  color: #060e09;
+}
+.btn-pdf:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,168,67,0.35); }
+.btn-clear {
+  background: transparent;
+  border: 1px solid rgba(244,63,94,0.4);
+  color: rgba(244,63,94,0.7);
+  font-size: 0.8rem;
+}
+.btn-clear:hover { background: rgba(244,63,94,0.1); border-color: #f43f5e; color: #f43f5e; }
+
+/* ============================================================
+   WHY US SECTION
+   ============================================================ */
+#why { padding: 80px 5%; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.why-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  backdrop-filter: blur(10px);
+  text-align: center;
+  transition: var(--trans);
+  opacity: 0;
+  transform: translateY(30px);
+}
+.why-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.35s, border-color 0.35s;
+}
+.why-card:hover {
+  border-color: rgba(16,185,129,0.4);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+  transform: translateY(-4px);
+}
+.why-icon {
+  width: 64px; height: 64px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 20px;
+}
+.why-icon-1 { background: rgba(16,185,129,0.15); color: var(--emerald-l); }
+.why-icon-2 { background: rgba(212,168,67,0.15); color: var(--gold-l); }
+.why-icon-3 { background: rgba(139,90,43,0.15); color: #cd853f; }
+.why-icon-4 { background: rgba(59,130,246,0.15); color: #60a5fa; }
+.why-card h3 {
+  font-size: 1.05rem;
+  color: var(--white);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.why-card p { font-size: 0.85rem; color: var(--text-m); line-height: 1.7; }
+
+/* ============================================================
+   CONTACT SECTION
+   ============================================================ */
+#contact { padding: 100px 5%; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.contact-info h3 {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.contact-info p {
+  color: var(--text-m);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  font-size: 0.93rem;
+}
+.contact-details { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  backdrop-filter: blur(8px);
+}
+.contact-detail-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+.cd-phone { background: rgba(16,185,129,0.15); color: var(--emerald-l); }
+.cd-wa    { background: rgba(37,211,102,0.15); color: #25d366; }
+.cd-pin   { background: rgba(212,168,67,0.15); color: var(--gold-l); }
+.contact-detail-text strong { display: block; font-size: 0.8rem; color: var(--text-m); letter-spacing: 0.5px; }
+.contact-detail-text span { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+
+.contact-form {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  backdrop-filter: blur(12px);
+}
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-m);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(16,185,129,0.04);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  transition: var(--trans);
+  outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
+  background: rgba(16,185,129,0.08);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-group select option { background: #0b1a10; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-d));
+  color: white;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: var(--trans);
+  box-shadow: 0 4px 20px rgba(16,185,129,0.3);
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(16,185,129,0.5); }
+
+.map-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-br);
+  height: 280px;
+  margin-top: 24px;
+}
+.map-wrap iframe { width: 100%; height: 100%; border: 0; filter: invert(0.85) hue-rotate(155deg) saturate(0.7); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  position: relative;
+  z-index: 1;
+  background: rgba(6,14,9,0.9);
+  border-top: 1px solid var(--glass-br);
+  padding: 60px 5% 30px;
+  backdrop-filter: blur(10px);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.footer-brand p {
+  font-size: 0.85rem;
+  color: var(--text-m);
+  line-height: 1.8;
+  margin-top: 14px;
+  max-width: 280px;
+}
+.footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+.social-link {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-m);
+  font-size: 0.9rem;
+  transition: var(--trans);
+}
+.social-link:hover { background: var(--emerald); border-color: var(--emerald); color: white; }
+
+.footer-col h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a {
+  font-size: 0.85rem;
+  color: var(--text-m);
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--emerald-l); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid var(--glass-br);
+  font-size: 0.78rem;
+  color: var(--text-m);
+}
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+.toast-container {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: rgba(6,14,9,0.95);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px);
+  font-size: 0.88rem;
+  color: var(--white);
+  box-shadow: var(--shadow);
+  animation: toastIn 0.3s ease;
+  max-width: 300px;
+}
+.toast i { color: var(--emerald-l); font-size: 1rem; }
+.toast.error i { color: #f43f5e; }
+@keyframes toastIn { from { opacity:0; transform: translateX(20px); } to { opacity:1; transform: translateX(0); } }
+@keyframes toastOut { to { opacity:0; transform: translateX(20px); } }
+.toast.hide { animation: toastOut 0.3s ease forwards; }
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   PARTICLE CANVAS
+   ============================================================ */
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+/* ============================================================
+   PRODUCT IMAGE HOVER OVERLAY
+   ============================================================ */
+.product-view-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6,14,9,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+.product-img-wrap:hover .product-view-overlay { opacity: 1; }
+.product-view-overlay i { font-size: 1rem; }
+
+/* ============================================================
+   PRODUCT DETAIL PAGE (SPA Modal)
+   ============================================================ */
+.product-page-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 1300;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  backdrop-filter: blur(6px);
+}
+.product-page-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.product-page {
+  position: fixed;
+  top: 0; right: -100%;
+  width: min(780px, 100vw);
+  height: 100vh;
+  background: var(--bg2);
+  border-left: 1px solid var(--glass-br);
+  z-index: 1400;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  transition: right 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+.product-page.open { right: 0; }
+
+/* Product page back header */
+.pp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 16px 24px;
+  background: rgba(11,26,16,0.92);
+  border-bottom: 1px solid var(--glass-br);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pp-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: 50px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: var(--trans);
+}
+.pp-back:hover { background: var(--emerald); border-color: var(--emerald); color: white; }
+.pp-breadcrumb {
+  font-size: 0.78rem;
+  color: var(--text-m);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pp-breadcrumb span { color: var(--emerald-l); }
+
+/* Product page hero image */
+.pp-img-section {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.pp-img-section img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(1.15);
+}
+.pp-img-gradient {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(to top, var(--bg2), transparent);
+}
+.pp-img-badge {
+  position: absolute;
+  top: 20px; left: 20px;
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(8px);
+}
+
+/* Product page content */
+.pp-content { padding: 28px 28px 40px; flex: 1; }
+
+.pp-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.pp-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.7rem;
+  color: var(--white);
+  line-height: 1.25;
+  flex: 1;
+}
+.pp-price-block { text-align: right; flex-shrink: 0; }
+.pp-price {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--emerald-l), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.pp-unit { font-size: 0.78rem; color: var(--text-m); margin-top: 4px; }
+
+.pp-divider {
+  height: 1px;
+  background: var(--glass-br);
+  margin: 20px 0;
+}
+
+.pp-desc-full {
+  font-size: 0.95rem;
+  color: var(--text-m);
+  line-height: 1.85;
+  margin-bottom: 24px;
+}
+
+/* Benefits grid */
+.pp-benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.pp-benefit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+.pp-benefit i { color: var(--emerald-l); font-size: 0.9rem; flex-shrink: 0; }
+
+/* Qty + Add to cart row */
+.pp-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pp-qty-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: 50px;
+  padding: 8px 16px;
+}
+.pp-qty-ctrl .qty-btn { width: 30px; height: 30px; }
+.pp-qty-num {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--white);
+  min-width: 24px;
+  text-align: center;
+}
+#pp-cart-btn {
+  flex: 1;
+  padding: 15px 28px;
+  font-size: 0.95rem;
+}
+#pp-cart-btn.added {
+  background: linear-gradient(135deg, var(--gold), #b8860b);
+}
+
+/* Related products strip */
+.pp-related-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.15rem;
+  color: var(--white);
+  margin-bottom: 16px;
+  margin-top: 32px;
+}
+.pp-related-strip {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--emerald-d) transparent;
+}
+.pp-related-card {
+  flex-shrink: 0;
+  width: 140px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--trans);
+}
+.pp-related-card:hover {
+  border-color: rgba(16,185,129,0.5);
+  transform: translateY(-3px);
+}
+.pp-related-card img {
+  width: 100%; height: 90px;
+  object-fit: cover;
+}
+.pp-related-card-body { padding: 8px 10px; }
+.pp-related-card-name {
+  font-size: 0.72rem;
+  color: var(--white);
+  font-weight: 600;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pp-related-card-price { font-size: 0.7rem; color: var(--gold); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  /* Sur tablette/mobile : 1 seule colonne, image cachée */
+  #hero {
+    grid-template-columns: 1fr;
+    padding-top: 110px;
+  }
+  .hero-image-float { display: none; }
+  .hero-content { grid-column: 1; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { grid-template-columns: repeat(3,1fr); }
+  .product-page { width: 100vw; border-left: none; }
+}
+@media (max-width: 600px) {
+  #hero { padding: 100px 4% 60px; }
+  #boutique, #contact, #why { padding: 70px 4%; }
+  .hero-cta { flex-direction: column; }
+  .hero-stats { grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .stat-num { font-size: 1.4rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .pp-benefits { grid-template-columns: 1fr; }
+  .pp-actions { flex-direction: column; }
+  #pp-cart-btn { width: 100%; }
+  .pp-top { flex-direction: column; gap: 8px; }
+  .pp-price-block { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- BLOBS -->
+<div class="blob-container">
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="blob"></div>
+</div>
+<canvas id="particles-canvas"></canvas>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🌿</div>
+    <div class="nav-logo-text">
+      <strong data-fr="Coopérative Naturelle" data-ar="التعاونية الطبيعية">Coopérative Naturelle</strong>
+      <span>Souss-Massa · Agadir</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#hero" class="active" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+    <li><a href="#boutique" data-fr="Boutique" data-ar="المتجر">Boutique</a></li>
+    <li><a href="#why" data-fr="Notre Engagement" data-ar="التزامنا">Notre Engagement</a></li>
+    <li><a href="#contact" data-fr="Contact" data-ar="التواصل">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('ar')">AR</button>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()" title="Panier">
+      <i class="fas fa-shopping-basket"></i>
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#hero"    onclick="closeMobileMenu()" data-fr="Accueil"          data-ar="الرئيسية">Accueil</a>
+  <a href="#boutique" onclick="closeMobileMenu()" data-fr="Boutique"         data-ar="المتجر">Boutique</a>
+  <a href="#why"     onclick="closeMobileMenu()" data-fr="Notre Engagement"  data-ar="التزامنا">Notre Engagement</a>
+  <a href="#contact" onclick="closeMobileMenu()" data-fr="Contact"           data-ar="التواصل">Contact</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-circle" style="color:var(--emerald-l)"></i>
+      <span data-fr="Certifié Naturel & Artisanal" data-ar="معتمد طبيعي وحرفي">Certifié Naturel & Artisanal</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-fr="Les Trésors" data-ar="كنوز">Les Trésors</span><br>
+      <span class="gradient-text" data-fr="du Souss-Massa" data-ar="سوس ماسة">du Souss-Massa</span>
+    </h1>
+    <p class="hero-desc" data-fr="Découvrez notre sélection de produits naturels authentiques issus des coopératives du Souss-Massa. Huile d'Argan BIO, Amlou artisanal, Miels purs et cosmétiques traditionnels — directement du producteur à votre table." data-ar="اكتشف مجموعتنا من المنتجات الطبيعية الأصيلة من تعاونيات سوس ماسة. زيت الأركان العضوي، الأملو الحرفي، العسل الصافي ومستحضرات التجميل التقليدية - مباشرة من المنتج إلى طاولتك.">
+      Découvrez notre sélection de produits naturels authentiques issus des coopératives du Souss-Massa. Huile d'Argan BIO, Amlou artisanal, Miels purs et cosmétiques traditionnels — directement du producteur à votre table.
+    </p>
+    <div class="hero-cta">
+      <a href="#boutique" class="btn-primary">
+        <i class="fas fa-store"></i>
+        <span data-fr="Explorer la Boutique" data-ar="استكشف المتجر">Explorer la Boutique</span>
+      </a>
+      <a href="#contact" class="btn-secondary">
+        <i class="fas fa-phone-alt"></i>
+        <span data-fr="Nous Contacter" data-ar="تواصل معنا">Nous Contacter</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num" data-target="800" data-suffix="+">0</div>
+        <div class="stat-label" data-fr="Avis Clients" data-ar="تقييمات">Avis Clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-target="15" data-suffix="ans">0</div>
+        <div class="stat-label" data-fr="D'Expérience" data-ar="سنة خبرة">D'Expérience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-target="20" data-suffix="+">0</div>
+        <div class="stat-label" data-fr="Produits" data-ar="منتجاً">Produits</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image-float">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjC4TmQJhagMKpmem5Fqobcn2Ii2-BWrK40kZSZMy6xofGlfIehpplRyalSnz4uJi2rBdU8dLvTrJWhPHfpN31MuWsh0D3Q2N40CGv3tg3ny-ZnmaF0oAFR3wACyaXzZG71KDOQk43qdOqfiDpauAtioLAEsMb4eZVqMyDz-_8cV7HgWfiVeybQUdpHfwJU/s1600/Huile%20dArgan%20Cosm.webp"
+         alt="Huile d'Argan Cosmétique">
+  </div>
+</section>
+
+<!-- ===================== SHOP ===================== -->
+<section id="boutique">
+  <div class="section-header reveal">
+    <div class="section-tag" data-fr="🛒 Notre Sélection" data-ar="🛒 تشكيلتنا">🛒 Notre Sélection</div>
+    <h2 class="section-title" data-fr="La Boutique" data-ar="المتجر">La Boutique</h2>
+    <p class="section-desc" data-fr="Produits authentiques, récoltés à la main et conditionnés avec soin dans le respect des traditions ancestrales du Souss." data-ar="منتجات أصيلة تُحصد يدوياً وتُعبأ بعناية مع احترام التقاليد العريقة لسوس.">
+      Produits authentiques, récoltés à la main et conditionnés avec soin dans le respect des traditions ancestrales du Souss.
+    </p>
+    <div class="section-line"><i class="fas fa-leaf"></i></div>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-tabs" id="filter-tabs">
+    <button class="filter-tab active" data-cat="all" onclick="filterProducts('all')" data-fr="Tout" data-ar="الكل">Tout</button>
+    <button class="filter-tab" data-cat="huiles" onclick="filterProducts('huiles')" data-fr="🫙 Huiles" data-ar="🫙 الزيوت">🫙 Huiles</button>
+    <button class="filter-tab" data-cat="miels" onclick="filterProducts('miels')" data-fr="🍯 Miels" data-ar="🍯 العسل">🍯 Miels</button>
+    <button class="filter-tab" data-cat="amlou" onclick="filterProducts('amlou')" data-fr="🥜 Amlou" data-ar="🥜 أملو">🥜 Amlou</button>
+    <button class="filter-tab" data-cat="cosm" onclick="filterProducts('cosm')" data-fr="✨ Cosmétiques" data-ar="✨ مستحضرات">✨ Cosmétiques</button>
+    <button class="filter-tab" data-cat="alim" onclick="filterProducts('alim')" data-fr="🌾 Alimentaires" data-ar="🌾 غذائي">🌾 Alimentaires</button>
+  </div>
+
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- ===================== WHY US ===================== -->
+<section id="why">
+  <div class="section-header reveal">
+    <div class="section-tag" data-fr="⭐ Pourquoi Nous" data-ar="⭐ لماذا نحن">⭐ Pourquoi Nous</div>
+    <h2 class="section-title" data-fr="Notre Engagement" data-ar="التزامنا">Notre Engagement</h2>
+    <p class="section-desc" data-fr="Chaque produit témoigne de notre attachement à la qualité, à l'authenticité et au développement durable des communautés du Souss." data-ar="كل منتج يشهد على التزامنا بالجودة والأصالة والتنمية المستدامة لمجتمعات سوس.">
+      Chaque produit témoigne de notre attachement à la qualité, à l'authenticité et au développement durable des communautés du Souss.
+    </p>
+    <div class="section-line"><i class="fas fa-star"></i></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon why-icon-1"><i class="fas fa-leaf"></i></div>
+      <h3 data-fr="100% Naturel & BIO" data-ar="طبيعي 100% وعضوي">100% Naturel & BIO</h3>
+      <p data-fr="Sans additifs, sans conservateurs. Nos produits sont certifiés biologiques et respectent les normes les plus strictes." data-ar="بدون إضافات أو مواد حافظة. منتجاتنا معتمدة عضوياً وتستوفي أعلى المعايير.">Sans additifs, sans conservateurs. Nos produits sont certifiés biologiques et respectent les normes les plus strictes.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon why-icon-2"><i class="fas fa-hands"></i></div>
+      <h3 data-fr="Artisanat Authentique" data-ar="صناعة حرفية أصيلة">Artisanat Authentique</h3>
+      <p data-fr="Fabriqués selon des techniques ancestrales transmises de génération en génération par les femmes du Souss." data-ar="مصنوعة وفق تقنيات تقليدية متوارثة عبر الأجيال من نساء سوس.">Fabriqués selon des techniques ancestrales transmises de génération en génération par les femmes du Souss.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon why-icon-3"><i class="fas fa-medal"></i></div>
+      <h3 data-fr="Qualité Garantie" data-ar="جودة مضمونة">Qualité Garantie</h3>
+      <p data-fr="Chaque lot est contrôlé et testé pour garantir la pureté, la fraîcheur et les bénéfices nutritionnels optimaux." data-ar="يتم فحص كل دفعة واختبارها لضمان النقاء والنضارة والفوائد الغذائية المثلى.">Chaque lot est contrôlé et testé pour garantir la pureté, la fraîcheur et les bénéfices nutritionnels optimaux.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon why-icon-4"><i class="fas fa-truck"></i></div>
+      <h3 data-fr="Livraison Rapide" data-ar="توصيل سريع">Livraison Rapide</h3>
+      <p data-fr="Livraison sous 24-48h sur Agadir et tout le Maroc. Emballage soigné pour préserver la qualité de vos produits." data-ar="توصيل خلال 24-48 ساعة في أكادير وجميع أنحاء المغرب. تغليف دقيق للحفاظ على جودة منتجاتك.">Livraison sous 24-48h sur Agadir et tout le Maroc. Emballage soigné pour préserver la qualité de vos produits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag" data-fr="📍 Trouvez-Nous" data-ar="📍 اعثر علينا">📍 Trouvez-Nous</div>
+    <h2 class="section-title" data-fr="Contactez-Nous" data-ar="تواصل معنا">Contactez-Nous</h2>
+    <p class="section-desc" data-fr="Nous sommes disponibles pour répondre à toutes vos questions et vous accompagner dans vos achats." data-ar="نحن متاحون للإجابة على جميع أسئلتكم ومساعدتكم في مشترياتكم.">
+      Nous sommes disponibles pour répondre à toutes vos questions et vous accompagner dans vos achats.
+    </p>
+    <div class="section-line"><i class="fas fa-map-marker-alt"></i></div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3 data-fr="Parlons ensemble" data-ar="لنتحدث معاً">Parlons ensemble</h3>
+      <p data-fr="Notre équipe est disponible 6j/7 pour vous aider à choisir les meilleurs produits et répondre à toutes vos questions sur nos coopératives." data-ar="فريقنا متاح 6 أيام في الأسبوع لمساعدتك في اختيار أفضل المنتجات والإجابة على جميع أسئلتك حول تعاونياتنا.">
+        Notre équipe est disponible 6j/7 pour vous aider à choisir les meilleurs produits et répondre à toutes vos questions sur nos coopératives.
+      </p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon cd-phone"><i class="fas fa-phone-alt"></i></div>
+          <div class="contact-detail-text">
+            <strong data-fr="TÉLÉPHONE" data-ar="الهاتف">TÉLÉPHONE</strong>
+            <span>+212 633 548 605</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon cd-wa"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-detail-text">
+            <strong>WHATSAPP</strong>
+            <span>+212 633 548 605</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon cd-pin"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-detail-text">
+            <strong data-fr="ADRESSE" data-ar="العنوان">ADRESSE</strong>
+            <span>Agadir, Souss-Massa, Maroc</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d54406.06741506!2d-9.598099!3d30.4278!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xdb3b7d2c69d4cd1%3A0x8474e4278f74e3dc!2sAgadir%2C%20Morocco!5e0!3m2!1sfr!2sma!4v1620000000000"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Agadir Map">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label data-fr="Prénom" data-ar="الاسم">Prénom</label>
+          <input type="text" id="f-prenom" placeholder="Ahmed" />
+        </div>
+        <div class="form-group">
+          <label data-fr="Nom" data-ar="اللقب">Nom</label>
+          <input type="text" id="f-nom" placeholder="Benali" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-fr="Téléphone / WhatsApp" data-ar="الهاتف / واتساب">Téléphone / WhatsApp</label>
+        <input type="tel" id="f-tel" placeholder="+212 6XX XXX XXX" />
+      </div>
+      <div class="form-group">
+        <label data-fr="Produits souhaités" data-ar="المنتجات المطلوبة">Produits souhaités</label>
+        <select id="f-produit">
+          <option value="" data-fr="Choisir..." data-ar="اختر...">Choisir...</option>
+          <option>Huile d'Argan</option>
+          <option>Amlou</option>
+          <option>Miel</option>
+          <option>Cosmétiques</option>
+          <option data-fr="Commande Mixte" data-ar="طلب مختلط">Commande Mixte</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-fr="Message" data-ar="الرسالة">Message</label>
+        <textarea id="f-msg" placeholder="Décrivez votre demande..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="sendContact()">
+        <i class="fab fa-whatsapp"></i>
+        <span data-fr="Envoyer via WhatsApp" data-ar="إرسال عبر واتساب">Envoyer via WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:0">
+        <div class="nav-logo-icon">🌿</div>
+        <div class="nav-logo-text">
+          <strong data-fr="Coopérative Naturelle" data-ar="التعاونية الطبيعية">Coopérative Naturelle</strong>
+          <span>Souss-Massa · Agadir</span>
+        </div>
+      </div>
+      <p data-fr="Depuis plus de 15 ans, nous mettons en valeur les richesses naturelles du Souss-Massa pour vous offrir des produits d'exception." data-ar="منذ أكثر من 15 عاماً، نُبرز الثروات الطبيعية لسوس ماسة لنقدم لكم منتجات استثنائية.">
+        Depuis plus de 15 ans, nous mettons en valeur les richesses naturelles du Souss-Massa pour vous offrir des produits d'exception.
+      </p>
+      <div class="footer-socials">
+        <a href="https://wa.me/212633548605" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-fr="Boutique" data-ar="المتجر">Boutique</h4>
+      <ul>
+        <li><a href="#boutique" data-fr="Huiles" data-ar="الزيوت">Huiles</a></li>
+        <li><a href="#boutique" data-fr="Miels" data-ar="العسل">Miels</a></li>
+        <li><a href="#boutique" data-fr="Amlou" data-ar="الأملو">Amlou</a></li>
+        <li><a href="#boutique" data-fr="Cosmétiques" data-ar="مستحضرات">Cosmétiques</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-fr="Informations" data-ar="المعلومات">Informations</h4>
+      <ul>
+        <li><a href="#why" data-fr="Notre Histoire" data-ar="قصتنا">Notre Histoire</a></li>
+        <li><a href="#why" data-fr="Certifications" data-ar="الشهادات">Certifications</a></li>
+        <li><a href="#contact" data-fr="Livraison" data-ar="التوصيل">Livraison</a></li>
+        <li><a href="#contact" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-fr="Contact" data-ar="التواصل">Contact</h4>
+      <ul>
+        <li><a href="tel:+212633548605">+212 633 548 605</a></li>
+        <li><a href="https://wa.me/212633548605">WhatsApp</a></li>
+        <li><a href="#">Agadir, Maroc</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-fr="© 2025 Coopérative Naturelle Souss. Tous droits réservés." data-ar="© 2025 التعاونية الطبيعية سوس. جميع الحقوق محفوظة.">© 2025 Coopérative Naturelle Souss. Tous droits réservés.</span>
+    <span data-fr="Produits naturels du Souss-Massa, Agadir, Maroc." data-ar="منتجات طبيعية من سوس ماسة، أكادير، المغرب.">Produits naturels du Souss-Massa, Agadir, Maroc.</span>
+  </div>
+</footer>
+
+<!-- ===================== PRODUCT DETAIL PAGE ===================== -->
+<div class="product-page-overlay" id="pp-overlay" onclick="closeProductPage()"></div>
+<div class="product-page" id="product-page">
+
+  <!-- Sticky back nav -->
+  <div class="pp-nav">
+    <button class="pp-back" onclick="closeProductPage()">
+      <i class="fas fa-arrow-left"></i>
+      <span data-fr="Retour" data-ar="رجوع">Retour</span>
+    </button>
+    <div class="pp-breadcrumb">
+      <span data-fr="Boutique" data-ar="المتجر">Boutique</span>
+      <i class="fas fa-chevron-right" style="font-size:0.6rem;color:var(--text-m)"></i>
+      <span id="pp-cat-crumb" style="color:var(--emerald-l)"></span>
+    </div>
+  </div>
+
+  <!-- Hero image -->
+  <div class="pp-img-section">
+    <img id="pp-img" src="" alt="">
+    <div class="pp-img-gradient"></div>
+    <span class="pp-img-badge" id="pp-badge"></span>
+  </div>
+
+  <!-- Content -->
+  <div class="pp-content">
+    <div class="pp-top">
+      <h1 class="pp-title" id="pp-title"></h1>
+      <div class="pp-price-block">
+        <div class="pp-price" id="pp-price"></div>
+        <div class="pp-unit" id="pp-unit"></div>
+      </div>
+    </div>
+
+    <div class="pp-divider"></div>
+    <p class="pp-desc-full" id="pp-desc"></p>
+
+    <div class="pp-benefits" id="pp-benefits"></div>
+
+    <div class="pp-divider"></div>
+
+    <!-- Qty selector + Add to cart -->
+    <div class="pp-actions">
+      <div class="pp-qty-ctrl">
+        <button class="qty-btn" onclick="ppChangeQty(-1)"><i class="fas fa-minus"></i></button>
+        <span class="pp-qty-num" id="pp-qty">1</span>
+        <button class="qty-btn" onclick="ppChangeQty(1)"><i class="fas fa-plus"></i></button>
+      </div>
+      <button id="pp-cart-btn" class="btn-primary" onclick="ppAddToCart()">
+        <i class="fas fa-cart-plus"></i>
+        <span data-fr="Ajouter au panier" data-ar="أضف للسلة">Ajouter au panier</span>
+      </button>
+    </div>
+
+    <!-- Related products -->
+    <div id="pp-related-wrap">
+      <div class="pp-related-title" data-fr="Vous aimerez aussi" data-ar="قد يعجبك أيضاً">Vous aimerez aussi</div>
+      <div class="pp-related-strip" id="pp-related-strip"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CART PANEL ===================== -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h2 data-fr="Mon Panier" data-ar="سلتي">Mon Panier <span id="cart-count-label"></span></h2>
+    <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label" data-fr="Total" data-ar="الإجمالي">Total</span>
+      <span class="cart-total-val" id="cart-total">0 MAD</span>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-whatsapp" onclick="sendWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+        <span data-fr="Commander via WhatsApp" data-ar="اطلب عبر واتساب">Commander via WhatsApp</span>
+      </button>
+      <button class="btn-pdf" onclick="exportPDF()">
+        <i class="fas fa-file-pdf"></i>
+        <span data-fr="Télécharger le Devis PDF" data-ar="تحميل عرض السعر PDF">Télécharger le Devis PDF</span>
+      </button>
+      <button class="btn-clear" onclick="clearCart()">
+        <i class="fas fa-trash-alt"></i>
+        <span data-fr="Vider le panier" data-ar="إفراغ السلة">Vider le panier</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOAST CONTAINER ===================== -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<!-- jsPDF + autoTable -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+/* ============================================================
+   PRODUCT DATA
+   ============================================================ */
+const PRODUCTS = [
+  {
+    id: 1, cat: 'huiles',
+    fr: { name: "Huile d'Argan Alimentaire", desc: "Pressée à froid, riche en acides gras essentiels et en vitamine E. Idéale pour les salades et le pain." },
+    ar: { name: "زيت الأركان الغذائي", desc: "معصور على البارد، غني بالأحماض الدهنية الأساسية وفيتامين E. مثالي للسلطات والخبز." },
+    price: 95, unit: "250ml",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYfDWWFFL37b2s29N0ITcWg1mGIjons37iDuVTAt7IPvtEtVy1RaZVLwgQRcW5rHgKcNBE61llT6NdXsjyv2JnSlDZbV_YDvOEdetBK2mxE5vn8KWH0V69vMyY3YoQEq2jNzVYo14dmdiG7cO0s_Su1rUOtOGFoxy5PdRSQdRahN_bJ6vbfb40xsl1uXOm/s1600/Huile%20Habba%20Sawda.webp",
+    badge: 'badge-huiles', badgeTxt: 'Huiles'
+  },
+  {
+    id: 2, cat: 'huiles',
+    fr: { name: "Huile d'Argan Cosmétique", desc: "Or liquide du Maroc. Anti-âge naturel, hydratante et réparatrice pour peau et cheveux." },
+    ar: { name: "زيت الأركان التجميلي", desc: "الذهب السائل للمغرب. مضاد طبيعي للشيخوخة، مرطب وإصلاحي للبشرة والشعر." },
+    price: 110, unit: "60ml",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjC4TmQJhagMKpmem5Fqobcn2Ii2-BWrK40kZSZMy6xofGlfIehpplRyalSnz4uJi2rBdU8dLvTrJWhPHfpN31MuWsh0D3Q2N40CGv3tg3ny-ZnmaF0oAFR3wACyaXzZG71KDOQk43qdOqfiDpauAtioLAEsMb4eZVqMyDz-_8cV7HgWfiVeybQUdpHfwJU/s1600/Huile%20dArgan%20Cosm.webp",
+    badge: 'badge-huiles', badgeTxt: 'Huiles'
+  },
+  {
+    id: 3, cat: 'huiles',
+    fr: { name: "Huile d'Olive Extra Vierge", desc: "Première pression à froid des olives du Souss. Goût fruité, riche en polyphénols et en bienfaits." },
+    ar: { name: "زيت الزيتون البكر الممتاز", desc: "أول ضغط على البارد من زيتون سوس. طعم فاكهي، غني بالبوليفينول والفوائد الصحية." },
+    price: 75, unit: "500ml",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDH-1RS-KzxOLUHivtZGn9kHYVzGCNaKX0Ah4YHjBqO1QM90tjLpLURviKHbawBLxeyNUow8nYI395KWnn3ShQoyUIdZhLjBmlT7MlLF2majQwVbhztJNP5URROUf-thrM3s-xeJjNr0CqrM5u-RbmC9Q3p-shXNAzeoh9leoZhNTDpLjbYTINDYGUSmkE/s1600/Huile%20dOlive.webp",
+    badge: 'badge-huiles', badgeTxt: 'Huiles'
+  },
+  {
+    id: 4, cat: 'huiles',
+    fr: { name: "Huile de Nigelle (Habba Sawda)", desc: "\"La guérison de tout mal sauf la mort.\" Puissant immunostimulant aux propriétés antiinflammatoires." },
+    ar: { name: "زيت الحبة السوداء", desc: "\"شفاء من كل داء إلا الموت.\" منشط قوي للمناعة بخصائص مضادة للالتهاب." },
+    price: 65, unit: "200ml",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYfDWWFFL37b2s29N0ITcWg1mGIjons37iDuVTAt7IPvtEtVy1RaZVLwgQRcW5rHgKcNBE61llT6NdXsjyv2JnSlDZbV_YDvOEdetBK2mxE5vn8KWH0V69vMyY3YoQEq2jNzVYo14dmdiG7cO0s_Su1rUOtOGFoxy5PdRSQdRahN_bJ6vbfb40xsl1uXOm/s1600/Huile%20Habba%20Sawda.webp",
+    badge: 'badge-huiles', badgeTxt: 'Huiles'
+  },
+  // MIELS
+  {
+    id: 5, cat: 'miels',
+    fr: { name: "Miel de Sidr (Jujubier)", desc: "Le roi des miels. Miel rare et précieux aux propriétés thérapeutiques exceptionnelles, 100% pur." },
+    ar: { name: "عسل السدر", desc: "ملك العسل. عسل نادر وثمين بخصائص علاجية استثنائية، 100% نقي." },
+    price: 180, unit: "500g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMYrOyQ3CJZIsQEi6LeBoPCcoBeiKT52AGIZn6sExLnwNqmvsv7oFcB4ia5yT1gr1Tnhlfi712ZRlSPIrhKfF5Xfkb3-KEfEsRjVCO6QoydsLF9qpIzSdGBxHfsRLOe4xde2yxBe8fYd4UdUWHyhOFCq06Pp1Tvnq9JnoVPNmunlyOav7ZigO5rKRWFngV/s1600/Miel%20de%20Sidr.webp",
+    badge: 'badge-miels', badgeTxt: 'Miels'
+  },
+  {
+    id: 6, cat: 'miels',
+    fr: { name: "Miel de Thym", desc: "Aromatique et antiseptique naturel. Idéal pour renforcer l'immunité et apaiser les maux de gorge." },
+    ar: { name: "عسل الزعتر", desc: "عطري ومطهر طبيعي. مثالي لتعزيز المناعة وتهدئة التهابات الحلق." },
+    price: 120, unit: "500g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAUBrRD368yo53ztjFdeu_Jr3bO5-rKyc4kEKN5GiVaN3uYt7yyI77yxxLwJ1S-WGPy1cSRx0D2cN3Ho0jn2mTdzwu69jDu9IfUBOZ4OVe4mtqMyUWy27paJ_3sTnEochOCEqufGeoRdJfPDWwOePsgNA1ai8GwOjgCS7uD5NkWq8eIAYwfUlf6rJEdxSi/s1600/Miel%20de%20Thym.webp",
+    badge: 'badge-miels', badgeTxt: 'Miels'
+  },
+  {
+    id: 7, cat: 'miels',
+    fr: { name: "Miel d'Oranger", desc: "Doux et floral, récolté dans les vergers d'orangers du Souss. Apaisant et délicieusement parfumé." },
+    ar: { name: "عسل زهر البرتقال", desc: "ناعم وزهري، يُجنى من بساتين البرتقال في سوس. مهدئ ورائع العطر." },
+    price: 130, unit: "500g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisIMlUfKHLYvV6zfPSJ4nvMEU_H-ODG819fKV7kgKjTz8NTez6-skVQ-AbkN9nu8cKsn2VrhSWUHS7cln-0fiBlkv1Hg8jN8btV93s2HaYUkk00-D3AHwoiUdORUqqFONfNJV_Gl5_o2jlq0vpbIB-BXwMBMQQWfvEE0-VTSpVGrpcqNxBoCuUGKgfad-C/s1536/miel%20orange.webp",
+    badge: 'badge-miels', badgeTxt: 'Miels'
+  },
+  {
+    id: 8, cat: 'miels',
+    fr: { name: "Miel de Montagne", desc: "Issu des sommets du Haut Atlas, ce miel sauvage concentre la biodiversité florale des montagnes." },
+    ar: { name: "عسل الجبل", desc: "من قمم الأطلس الكبير، يركّز هذا العسل البري تنوع الحياة النباتية الجبلية." },
+    price: 150, unit: "500g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBPSoHZ13z6j9BojKVG3utnVwWlCv-ZeoS0xigAd2Vyf72uxgcR2aORqwmEcZgl0IVrXgaO6-9RqjnIAhQUDOOlePyLHoCBMtcfmIBGvkEzhaJa3PodA8VYnmzUn_J0M0fWnqNJ26WlYRc4rkldK27bCF-HxtRLhu1HbBWUZzvxQ7FaANFxrcv3jXdCDDS/s1536/Miel%20de%20Montagne.webp",
+    badge: 'badge-miels', badgeTxt: 'Miels'
+  },
+  {
+    id: 9, cat: 'miels',
+    fr: { name: "Miel Fleurs Sauvages", desc: "Un bouquet de saveurs florales multiples, récolté dans les prairies sauvages du Souss-Massa." },
+    ar: { name: "عسل الأزهار البرية", desc: "باقة من النكهات الزهرية المتعددة، مجموعة من المروج البرية لسوس ماسة." },
+    price: 115, unit: "500g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0oSaGj9GiRirbGFdSSZu-G96ncyCnmyV-YRJO9XcJdIorHZqXHDTOr2E6fyaQpVzw6FCvtXMVNvjxrOuVLHYV_GCiTYb4NZSQEIpySx9bde-L1gsBE9KyNYODF6P0qTxUcfQ3B1mbi9F_jZ4A9WA7xpQyeCfBHpQamgaxeTQv3xzlL2pwf_wxrhD6EJX1/s1536/Miel%20Fleurs%20Sauvages.webp",
+    badge: 'badge-miels', badgeTxt: 'Miels'
+  },
+  {
+    id: 10, cat: 'miels',
+    fr: { name: "Miel de Lavande", desc: "Saveur délicate et apaisante, couleur ambrée cristalline. Excellent pour le sommeil et la relaxation." },
+    ar: { name: "عسل الخزامى", desc: "نكهة رقيقة ومهدئة، لون كهرماني كريستالي. ممتاز للنوم والاسترخاء." },
+    price: 145, unit: "500g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHohr5bAAV619on3L6Fjj2vpSiyLvjY0bw8RBumc_jN6MRp-fD0lY7GD16cZhlZnlEB6WdoKlHPjmdffo9Cjgb2KR8U0lFIeA5E7NnR1KlIJLj2pzpPDzcXYGfyLw-8qwLloJVBMeZAn48ouY6mqp_OLPIwjcjNM6HcHrx7H25wKX9wxo6fr5bS561k3z0/s2048/Miel%20de%20Lavande.webp",
+    badge: 'badge-miels', badgeTxt: 'Miels'
+  },
+  {
+    id: 11, cat: 'miels',
+    fr: { name: "Miel d'Acacia", desc: "Très clair, liquide et doux. Ne cristallise presque pas. Le chouchou des amateurs de miel raffiné." },
+    ar: { name: "عسل الأكاسيا", desc: "شفاف جداً وسائل وناعم. لا يتبلور تقريباً. المفضل لدى محبي العسل الراقي." },
+    price: 135, unit: "500g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj8bnJTm9zM0OlDbzgm0Z8jGmoezllUCqx9cO5NFhInxEKKkFaa7pH-AQd0-9Zsr-uaVMaHCcX9w89tlVkbV8P7V0HTT44xD4A8nTV20kT8DGYpLc0fOsf3gELGMZwpIo1Zx94JwEuwo9uOA020t2SHNT8uDZNmwmXLwVTGcPawNhaPZhyFnUa0x-FQheA_/s2048/Miel%20d'Acacia.webp",
+    badge: 'badge-miels', badgeTxt: 'Miels'
+  },
+  // AMLOU
+  {
+    id: 12, cat: 'amlou',
+    fr: { name: "Amlou Classique", desc: "Beurre d'amandes torréfiées mélangé à l'huile d'argan et au miel. La pâte à tartiner berbère par excellence." },
+    ar: { name: "الأملو الكلاسيكي", desc: "زبدة اللوز المحمص ممزوجة بزيت الأركان والعسل. أشهر معجون الدهن الأمازيغي." },
+    price: 55, unit: "250g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiHspiMnNccO0DOyavZy_fvbf00N9IajAABoS9FiXkBD_UkgJMHiES5xqyPju5ZRWZrk5sZdw5lMob7qZNrnyfEb_gvWB8M1KrC3wNZsjR_2gZ2sZrDWaw1Mrh2uygsOfRKaaLZpDAesg7Yyc7X7aGmSSZyCB18G4RQqG0IrbGSXHonKcoDg05Dr08WWllo/s1600/Amlou.webp",
+    badge: 'badge-amlou', badgeTxt: 'Amlou'
+  },
+  {
+    id: 13, cat: 'amlou',
+    fr: { name: "Amlou aux Cacahuètes", desc: "Version créative de l'amlou traditionnel avec des cacahuètes grillées. Saveur douce et gourmande." },
+    ar: { name: "أملو الفول السوداني", desc: "نسخة مبتكرة من الأملو التقليدي مع الفول السوداني المحمص. نكهة حلوة وشهية." },
+    price: 45, unit: "250g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisIMlUfKHLYvV6zfPSJ4nvMEU_H-ODG819fKV7kgKjTz8NTez6-skVQ-AbkN9nu8cKsn2VrhSWUHS7cln-0fiBlkv1Hg8jN8btV93s2HaYUkk00-D3AHwoiUdORUqqFONfNJV_Gl5_o2jlq0vpbIB-BXwMBMQQWfvEE0-VTSpVGrpcqNxBoCuUGKgfad-C/s1536/Amlou%20aux%20Cacahu%C3%A8tes.webp",
+    badge: 'badge-amlou', badgeTxt: 'Amlou'
+  },
+  {
+    id: 14, cat: 'amlou',
+    fr: { name: "Amlou au Chocolat", desc: "L'irrésistible fusion de l'amlou berbère et du chocolat noir belge. Un délice pour toute la famille." },
+    ar: { name: "أملو الشوكولاتة", desc: "المزج الذي لا يُقاوم بين الأملو الأمازيغي والشوكولاتة الداكنة البلجيكية. متعة للعائلة كلها." },
+    price: 60, unit: "250g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhu0Bp_sBLKpzq1cHcYDbcir-LeIrKO2x4xyNBAuOFKbvfoKG_vKiuEY-aUNs2mwNo_ZeWv9L_Olpa3FVypeF6nqOIlLPQB8WiGZON1FZM9UOXCGkHHiNHuL0iUUYqvZJ9MPjO-zuA2xf3RHP7I3nojdwUCg1FQuOfkvIQ9Qm_ePh0IeG60UOCdF98EtpUt/s2048/Amlou%20au%20Chocolat.webp",
+    badge: 'badge-amlou', badgeTxt: 'Amlou'
+  },
+  {
+    id: 15, cat: 'amlou',
+    fr: { name: "Amlou aux Noisettes", desc: "L'amlou revisité avec des noisettes dorées du Maroc. Texture veloutée et parfum envoûtant." },
+    ar: { name: "أملو البندق", desc: "الأملو بنسخة مجددة مع بندق مغربي ذهبي. قوام مخملي وعطر ساحر." },
+    price: 58, unit: "250g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3Rf3MCvXupx73uZyONNEGVi_9EB5gTIoDpQ5YIWHyHYD459zxdUbbcH0HukJmJfG0bdsFQhWgC1rJFuBBPPcXn0Nhffx2w2mRpd7flPbI-O1RMKhg60bQobitFXDZ4yjVl5bLu3R-Ms4LgPPbII0m3to5_vi3Y2OFp7OWBh4Kn0VebrhcL45Od1rmSS2G/s2048/Amlou%20aux%20Noisettes.webp",
+    badge: 'badge-amlou', badgeTxt: 'Amlou'
+  },
+  // COSMETIQUES
+  {
+    id: 16, cat: 'cosm',
+    fr: { name: "Savon Beldi Traditionnel", desc: "Savon noir marocain à l'huile d'olive. Exfoliant et purifiant, prépare idéalement la peau au gommage." },
+    ar: { name: "الصابون البلدي التقليدي", desc: "الصابون المغربي الأسود بزيت الزيتون. مقشر ومنقي، يهيئ البشرة مثالياً للتقشير." },
+    price: 45, unit: "200g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLAZhf3Nn1QKu-ueTcKgYwU38U19yx8jLL2yA_tg4CCp7nzbAm0jnBn_U79R1SpTVxB9TSlcHciGnWSzGsBWdhun5aDEaO_HAAfPg1SWzii7fs-ZyPR-7VTtbvH3j4PR9F4DPr6Or-5M5_Zoz0cgCmLqZu5EvMRWx8tGDI_UdaUa9wCa4Pz-IJzsMljsk2/s1600/Savon%20Beldi.webp",
+    badge: 'badge-cosm', badgeTxt: 'Cosmétiques'
+  },
+  {
+    id: 17, cat: 'cosm',
+    fr: { name: "Eau de Rose Pure", desc: "Distillée de roses de Damas, tonifiante et apaisante. Idéale comme tonique visage et base de soins." },
+    ar: { name: "ماء الورد النقي", desc: "مقطر من ورود الدمشق، منشط ومهدئ. مثالي كتونر للوجه وأساس للعناية." },
+    price: 40, unit: "200ml",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEje5jFSscrEg5rs59OEsSbEYF5XMdneb7h-zKnC6w9B8AW1Cy9x_6TEOxCw2KFCKOXs2wC2-KMm5GXo7tWDU0Rcgj0fGTfCi15RjkWPVO4yCszs6gqWXLhEtbhhmBcDG_80ooyoqLpNkgs4Ct5N6qJfeO0-yDO11yYFs5dl5MPwUk0HdiZ9lCbyxWnssERq/s1600/Eau%20de%20Rose.webp",
+    badge: 'badge-cosm', badgeTxt: 'Cosmétiques'
+  },
+  {
+    id: 18, cat: 'cosm',
+    fr: { name: "Ghassoul (Lava Clay)", desc: "Argile volcanique marocaine purifiante. Masque visage et cheveux pour une peau éclatante et des cheveux soyeux." },
+    ar: { name: "الغاسول (الطين البركاني)", desc: "طين بركاني مغربي منقي. قناع للوجه والشعر لبشرة مضيئة وشعر حريري." },
+    price: 38, unit: "200g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1fdYKfWCrJSoBiJuB-kcwGtdd5rJGRk2yMOU6egvEjVnDmZLuyamzy_nEd3nyheOFSDJU5LNQD7NeFYNCKm91EZEMQ3cdDaAt6LGsGDNPdM99bMuy1wDVYPlR4nvJ88B5iG9Pf0L5rEQ9GUrLVIna_MQgZ4F5m1tFxqfTgMqcArWYNNvSDYx9fdrOHym2/s1600/Ghassoul.webp",
+    badge: 'badge-cosm', badgeTxt: 'Cosmétiques'
+  },
+  // ALIMENTAIRES
+  {
+    id: 19, cat: 'alim',
+    fr: { name: "Safran du Souss (Filaments)", desc: "L'épice la plus précieuse au monde. Safran marocain de qualité premium, aux arômes intenses et uniques." },
+    ar: { name: "زعفران سوس (خيوط)", desc: "أثمن توابل العالم. زعفران مغربي بجودة ممتازة، بروائح مكثفة وفريدة." },
+    price: 85, unit: "1g",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnUwh4u5uEwalnvgvFxgyPhnDAbBIbOi270mRlXfOgSwO0aP8TlkNVAtwGgn3YueBpft5kgvjCQWsjV59BX6q6WrXAIwg412GtYF5EQrCnvSHljeJGd-Tjan2p43l0rB2iYDOQ1JU3-0YgcsOPrg4OMeSGdxv1j149uHhAeyoq7BhONtSA4RrfxVeMNoxD/s1600/Safran.webp",
+    badge: 'badge-alim', badgeTxt: 'Épices'
+  },
+  {
+    id: 20, cat: 'alim',
+    fr: { name: "Couscous Artisanal", desc: "Semoule de blé dur roulée à la main selon la méthode ancestrale. Grains fins et réguliers pour une cuisson parfaite." },
+    ar: { name: "الكسكس الحرفي", desc: "سميد القمح الصلب المفتول يدوياً وفق الطريقة التقليدية. حبوب ناعمة ومنتظمة لطهي مثالي." },
+    price: 35, unit: "1kg",
+    img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEje5jFSscrEg5rs59OEsSbEYF5XMdneb7h-zKnC6w9B8AW1Cy9x_6TEOxCw2KFCKOXs2wC2-KMm5GXo7tWDU0Rcgj0fGTfCi15RjkWPVO4yCszs6gqWXLhEtbhhmBcDG_80ooyoqLpNkgs4Ct5N6qJfeO0-yDO11yYFs5dl5MPwUk0HdiZ9lCbyxWnssERq/s1600/Couscous.webp",
+    badge: 'badge-alim', badgeTxt: 'Alimentaire'
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let cart = JSON.parse(localStorage.getItem('coop_cart') || '[]');
+let currentLang = 'fr';
+let currentCat  = 'all';
+const PHONE = '212633548605';
+
+/* ============================================================
+   RENDER PRODUCTS
+   ============================================================ */
+function renderProducts(cat = 'all') {
+  const grid = document.getElementById('products-grid');
+  const filtered = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+  grid.innerHTML = '';
+  filtered.forEach((p, i) => {
+    const l = p[currentLang];
+    const inCart = cart.find(c => c.id === p.id);
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.dataset.id = p.id;
+    card.style.transitionDelay = `${i * 0.06}s`;
+    card.innerHTML = `
+      <div class="product-img-wrap" style="cursor:pointer" onclick="openProductPage(${p.id})">
+        <img src="${p.img}" alt="${l.name}" loading="lazy">
+        <span class="product-badge ${p.badge}">${p.badgeTxt}</span>
+        <div class="product-view-overlay"><i class="fas fa-eye"></i> ${currentLang==='fr'?'Voir le produit':'عرض المنتج'}</div>
+        <button class="product-fav" onclick="event.stopPropagation();toggleFav(this)" title="Favoris"><i class="far fa-heart"></i></button>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.badgeTxt.toUpperCase()}</div>
+        <h3 class="product-name" style="cursor:pointer" onclick="openProductPage(${p.id})">${l.name}</h3>
+        <p class="product-desc">${l.desc}</p>
+        <div class="product-footer">
+          <div class="product-price">${p.price} <sub>MAD / ${p.unit}</sub></div>
+          <button class="add-to-cart ${inCart ? 'added' : ''}" data-cart-btn="${p.id}" onclick="event.stopPropagation();addToCart(${p.id})">
+            <i class="fas ${inCart ? 'fa-check' : 'fa-plus'}"></i>
+            <span>${inCart ? (currentLang==='fr'?'Ajouté':'تمت الإضافة') : (currentLang==='fr'?'Ajouter':'أضف')}</span>
+          </button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+    setTimeout(() => {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      observer.observe(card);
+    }, 50);
+  });
+}
+
+/* Update a single card's button without re-rendering */
+function updateCardButton(id) {
+  const btn = document.querySelector(`[data-cart-btn="${id}"]`);
+  if (!btn) return;
+  const inCart = !!cart.find(c => c.id === id);
+  btn.className = `add-to-cart ${inCart ? 'added' : ''}`;
+  btn.querySelector('i').className = `fas ${inCart ? 'fa-check' : 'fa-plus'}`;
+  btn.querySelector('span').textContent = inCart
+    ? (currentLang==='fr'?'Ajouté':'تمت الإضافة')
+    : (currentLang==='fr'?'Ajouter':'أضف');
+  // Also update product page button if open
+  const ppBtn = document.getElementById('pp-cart-btn');
+  if (ppBtn && parseInt(ppBtn.dataset.id) === id) {
+    ppBtn.className = `btn-primary ${inCart?'added':''}`;
+    ppBtn.querySelector('i').className = `fas ${inCart?'fa-check':'fa-cart-plus'}`;
+    ppBtn.querySelector('span').textContent = inCart
+      ? (currentLang==='fr'?'Ajouté au panier ✓':'تمت الإضافة ✓')
+      : (currentLang==='fr'?'Ajouter au panier':'أضف للسلة');
+  }
+}
+
+/* ============================================================
+   FILTER
+   ============================================================ */
+function filterProducts(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+  renderProducts(cat);
+}
+
+/* ============================================================
+   FAVORITES
+   ============================================================ */
+function toggleFav(btn) {
+  btn.classList.toggle('active');
+  const icon = btn.querySelector('i');
+  icon.classList.toggle('far');
+  icon.classList.toggle('fas');
+}
+
+/* ============================================================
+   CART LOGIC
+   ============================================================ */
+function addToCart(id) {
+  const prod = PRODUCTS.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+    showToast(currentLang === 'fr' ? `Quantité mise à jour` : 'تم تحديث الكمية', 'success');
+  } else {
+    cart.push({ id, qty: 1, name: prod[currentLang].name, price: prod.price, img: prod.img, unit: prod.unit });
+    showToast(currentLang === 'fr' ? `"${prod[currentLang].name}" ajouté !` : `تمت إضافة "${prod[currentLang].name}"!`, 'success');
+  }
+  saveCart();
+  updateCartUI();
+  updateCardButton(id); // ✅ Only update this card's button — no full re-render
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  saveCart();
+  updateCartUI();
+  renderCartItems();
+  updateCardButton(id);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  saveCart();
+  updateCartUI();
+  renderCartItems();
+  updateCardButton(id);
+}
+
+function clearCart() {
+  if (!confirm(currentLang === 'fr' ? 'Vider le panier ?' : 'إفراغ السلة؟')) return;
+  const ids = cart.map(c => c.id);
+  cart = [];
+  saveCart();
+  updateCartUI();
+  renderCartItems();
+  ids.forEach(id => updateCardButton(id)); // Reset all buttons
+}
+
+function saveCart() { localStorage.setItem('coop_cart', JSON.stringify(cart)); }
+
+function getTotal() { return cart.reduce((s, c) => s + c.price * c.qty, 0); }
+
+function updateCartUI() {
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = count;
+  badge.classList.toggle('visible', count > 0);
+
+  const label = document.getElementById('cart-count-label');
+  if (label) label.textContent = count > 0 ? `(${count})` : '';
+
+  const footer = document.getElementById('cart-footer');
+  // 'flex' car le footer est lui-même flex-direction:column (via .cart-actions)
+  footer.style.display = count > 0 ? 'block' : 'none';
+
+  const totalEl = document.getElementById('cart-total');
+  if (totalEl) totalEl.textContent = `${getTotal()} MAD`;
+}
+
+function renderCartItems() {
+  const list = document.getElementById('cart-items-list');
+  if (cart.length === 0) {
+    list.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-basket"></i><p>${currentLang==='fr'?'Votre panier est vide':'سلتك فارغة'}</p></div>`;
+    return;
+  }
+  list.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${item.price * item.qty} MAD</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)"><i class="fas fa-minus"></i></button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+      <button class="cart-item-del" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+    </div>`).join('');
+}
+
+function toggleCart() {
+  const panel   = document.getElementById('cart-panel');
+  const overlay = document.getElementById('cart-overlay');
+  const isOpen  = panel.classList.toggle('open');
+  overlay.classList.toggle('open', isOpen);
+  if (isOpen) { renderCartItems(); updateCartUI(); }
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
+/* ============================================================
+   PRODUCT DETAIL PAGE (SPA)
+   ============================================================ */
+
+// Extended descriptions per product
+const PRODUCT_DETAILS = {
+  1:  { benefits: ['Acides gras essentiels','Vitamine E naturelle','Pressée à froid','AOP Maroc'] },
+  2:  { benefits: ['Anti-âge prouvé','Hydratation intense','Réparation capillaire','100% Pure'] },
+  3:  { benefits: ['Première pression','Polyphénols naturels','IGP Souss','Goût fruité'] },
+  4:  { benefits: ['Immunostimulant','Anti-inflammatoire','Antioxydant','Thymoquinone'] },
+  5:  { benefits: ['Rare & précieux','Propriétés thérapeutiques','100% pur','Sans ajouts'] },
+  6:  { benefits: ['Antiseptique naturel','Riche en antioxydants','Récolte artisanale','Anti-inflammatoire'] },
+  7:  { benefits: ['Goût floral délicat','Calmant naturel','Energie douce','0% additifs'] },
+  8:  { benefits: ['Biodiversité florale','Riche en enzymes','Récolte sauvage','Haute altitude'] },
+  9:  { benefits: ['Multi-floraux','Arôme complexe','Prairie sauvage','Antibactérien'] },
+  10: { benefits: ['Favorise le sommeil','Anti-stress','Apaisant','Cristallisation lente'] },
+  11: { benefits: ['Très clair','Ne cristallise pas','Douceur subtile','Légèrement fruité'] },
+  12: { benefits: ['Protéines végétales','Magnésium naturel','Énergie durable','Tradition berbère'] },
+  13: { benefits: ['Protéines végétales','Bon gras naturel','Sans huile de palme','Gourmand'] },
+  14: { benefits: ['Antioxydants cacao','Énergie naturelle','Sans sucre raffiné','Original'] },
+  15: { benefits: ['Vitamine E','Acides gras oméga','Sans additifs','Artisanal'] },
+  16: { benefits: ['Exfoliant naturel','Anti-bactérien','Pore net','Tradition hammam'] },
+  17: { benefits: ['Anti-inflammatoire','Tonifiant cutané','Hydratant léger','Pur distillat'] },
+  18: { benefits: ['Argile volcanique','Absorbe les toxines','Cheveux brillants','Peaux sensibles'] },
+  19: { benefits: ['Épice premium','Antioxydant puissant','Safranal actif','AOP Maroc'] },
+  20: { benefits: ['100% blé dur','Roulé à la main','Cuisson uniforme','Tradition amazighe'] },
+};
+
+let ppCurrentId = null;
+let ppQty = 1;
+
+function openProductPage(id) {
+  const prod = PRODUCTS.find(p => p.id === id);
+  if (!prod) return;
+  ppCurrentId = id;
+  ppQty = 1;
+  const l = prod[currentLang];
+  const det = PRODUCT_DETAILS[id] || { benefits: [] };
+  const inCart = !!cart.find(c => c.id === id);
+
+  // Fill image
+  document.getElementById('pp-img').src = prod.img;
+  document.getElementById('pp-img').alt = l.name;
+
+  // Badge
+  const badge = document.getElementById('pp-badge');
+  badge.textContent = prod.badgeTxt;
+  badge.className = `pp-img-badge ${prod.badge}`;
+
+  // Breadcrumb
+  document.getElementById('pp-cat-crumb').textContent = prod.badgeTxt;
+
+  // Title, price, unit
+  document.getElementById('pp-title').textContent = l.name;
+  document.getElementById('pp-price').textContent = `${prod.price} MAD`;
+  document.getElementById('pp-unit').textContent = `/ ${prod.unit}`;
+
+  // Full description (longer version)
+  document.getElementById('pp-desc').textContent = l.desc;
+
+  // Benefits
+  const icons = ['fa-leaf','fa-star','fa-check-circle','fa-award'];
+  document.getElementById('pp-benefits').innerHTML = det.benefits.map((b, i) =>
+    `<div class="pp-benefit"><i class="fas ${icons[i%4]}"></i>${b}</div>`
+  ).join('');
+
+  // Qty reset
+  document.getElementById('pp-qty').textContent = 1;
+
+  // Cart button state
+  const btn = document.getElementById('pp-cart-btn');
+  btn.dataset.id = id;
+  btn.className = `btn-primary ${inCart?'added':''}`;
+  btn.querySelector('i').className = `fas ${inCart?'fa-check':'fa-cart-plus'}`;
+  btn.querySelector('span').textContent = inCart
+    ? (currentLang==='fr'?'Ajouté au panier ✓':'تمت الإضافة ✓')
+    : (currentLang==='fr'?'Ajouter au panier':'أضف للسلة');
+
+  // Related products (same category, exclude self)
+  const related = PRODUCTS.filter(p => p.cat === prod.cat && p.id !== id).slice(0, 6);
+  document.getElementById('pp-related-strip').innerHTML = related.map(rp =>
+    `<div class="pp-related-card" onclick="openProductPage(${rp.id})">
+      <img src="${rp.img}" alt="${rp[currentLang].name}" loading="lazy">
+      <div class="pp-related-card-body">
+        <div class="pp-related-card-name">${rp[currentLang].name}</div>
+        <div class="pp-related-card-price">${rp.price} MAD</div>
+      </div>
+    </div>`
+  ).join('');
+  document.getElementById('pp-related-wrap').style.display = related.length ? 'block' : 'none';
+
+  // Open panel
+  document.getElementById('product-page').classList.add('open');
+  document.getElementById('pp-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  // Scroll to top of panel
+  document.getElementById('product-page').scrollTop = 0;
+}
+
+function closeProductPage() {
+  document.getElementById('product-page').classList.remove('open');
+  document.getElementById('pp-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  ppCurrentId = null;
+}
+
+function ppChangeQty(delta) {
+  ppQty = Math.max(1, ppQty + delta);
+  document.getElementById('pp-qty').textContent = ppQty;
+}
+
+function ppAddToCart() {
+  if (!ppCurrentId) return;
+  const prod = PRODUCTS.find(p => p.id === ppCurrentId);
+  const existing = cart.find(c => c.id === ppCurrentId);
+  if (existing) {
+    existing.qty += ppQty;
+    showToast(currentLang==='fr'?`Quantité mise à jour (×${existing.qty})`:`تم التحديث (×${existing.qty})`, 'success');
+  } else {
+    cart.push({ id: ppCurrentId, qty: ppQty, name: prod[currentLang].name, price: prod.price, img: prod.img, unit: prod.unit });
+    showToast(currentLang==='fr'?`"${prod[currentLang].name}" ajouté !`:`تمت إضافة "${prod[currentLang].name}"!`, 'success');
+  }
+  saveCart();
+  updateCartUI();
+  updateCardButton(ppCurrentId);
+  // Update the pp-cart-btn directly
+  const btn = document.getElementById('pp-cart-btn');
+  btn.className = 'btn-primary added';
+  btn.querySelector('i').className = 'fas fa-check';
+  btn.querySelector('span').textContent = currentLang==='fr'?'Ajouté au panier ✓':'تمت الإضافة ✓';
+}
+
+/* ============================================================
+   WHATSAPP ORDER
+   ============================================================ */
+function sendWhatsApp() {
+  if (cart.length === 0) return;
+  let msg = `🌿 *Nouvelle Commande - Coopérative Naturelle Souss*\n\n`;
+  cart.forEach(item => {
+    msg += `• ${item.name} × ${item.qty} = *${item.price * item.qty} MAD*\n`;
+  });
+  msg += `\n💰 *Total : ${getTotal()} MAD*\n\n📞 Merci de confirmer ma commande !`;
+  const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+/* ============================================================
+   PDF EXPORT
+   ============================================================ */
+function exportPDF() {
+  if (cart.length === 0) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  // Header bar
+  doc.setFillColor(10, 92, 58);
+  doc.rect(0, 0, 210, 40, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(18);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Cooperative Naturelle Souss', 14, 18);
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Agadir, Souss-Massa, Maroc  |  +212 633 548 605', 14, 28);
+  doc.text(`Devis N° ${Date.now().toString().slice(-6)}`, 140, 18);
+  doc.text(`Date : ${new Date().toLocaleDateString('fr-MA')}`, 140, 26);
+
+  // Table
+  doc.autoTable({
+    startY: 50,
+    head: [['Produit', 'Qté', 'Prix Unitaire', 'Total']],
+    body: cart.map(item => [item.name, item.qty, `${item.price} MAD`, `${item.price * item.qty} MAD`]),
+    foot: [['', '', 'TOTAL TTC', `${getTotal()} MAD`]],
+    theme: 'grid',
+    headStyles: { fillColor: [10, 92, 58], textColor: 255, fontStyle: 'bold', fontSize: 11 },
+    footStyles: { fillColor: [212, 168, 67], textColor: 10, fontStyle: 'bold', fontSize: 12 },
+    alternateRowStyles: { fillColor: [240, 248, 243] },
+    styles: { font: 'helvetica', fontSize: 10, cellPadding: 5 },
+    columnStyles: { 0: { cellWidth: 90 }, 1: { cellWidth: 20, halign:'center' }, 2: { cellWidth: 40, halign:'right' }, 3: { cellWidth: 40, halign:'right' } }
+  });
+
+  // Footer note
+  const finalY = doc.lastAutoTable.finalY || 200;
+  doc.setFontSize(9);
+  doc.setTextColor(100);
+  doc.text('Ce devis est valable 7 jours. Pour toute commande, veuillez nous contacter via WhatsApp.', 14, finalY + 15);
+  doc.setTextColor(10, 92, 58);
+  doc.text('Merci pour votre confiance ! 🌿', 14, finalY + 22);
+
+  doc.save(`devis-cooperative-souss-${Date.now()}.pdf`);
+  showToast(currentLang === 'fr' ? 'Devis PDF téléchargé !' : 'تم تحميل عرض السعر!', 'success');
+}
+
+/* ============================================================
+   CONTACT FORM → WHATSAPP
+   ============================================================ */
+function sendContact() {
+  const prenom = document.getElementById('f-prenom').value.trim();
+  const nom    = document.getElementById('f-nom').value.trim();
+  const tel    = document.getElementById('f-tel').value.trim();
+  const prod   = document.getElementById('f-produit').value;
+  const msg    = document.getElementById('f-msg').value.trim();
+  if (!tel) { showToast(currentLang==='fr'?'Veuillez entrer votre téléphone':'الرجاء إدخال رقم هاتفك', 'error'); return; }
+  let waMsg = `🌿 *Message - Coopérative Naturelle Souss*\n\n`;
+  if (prenom || nom) waMsg += `👤 *Nom :* ${prenom} ${nom}\n`;
+  if (tel)  waMsg += `📞 *Tél :* ${tel}\n`;
+  if (prod) waMsg += `🛒 *Produit souhaité :* ${prod}\n`;
+  if (msg)  waMsg += `\n💬 *Message :*\n${msg}`;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(waMsg)}`, '_blank');
+}
+
+/* ============================================================
+   MULTILANG  — avec persistance localStorage
+   ============================================================ */
+function setLang(lang) {
+  currentLang = lang;
+  // Persist choice across page refreshes
+  localStorage.setItem('coop_lang', lang);
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir  = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === lang));
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    const val = el.getAttribute(`data-${lang}`);
+    if (val) el.textContent = val;
+  });
+
+  // After RTL/LTR switch, re-render content
+  requestAnimationFrame(() => {});
+
+  renderProducts(currentCat);
+  renderCartItems();
+  if (ppCurrentId) openProductPage(ppCurrentId);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg, type = 'success') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.classList.add('hide'); setTimeout(() => toast.remove(), 400); }, 3000);
+}
+
+/* ============================================================
+   SCROLL REVEAL (general)
+   ============================================================ */
+function initScrollReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  const obs2 = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs2.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.why-card').forEach(el => obs2.observe(el));
+}
+
+/* ============================================================
+   ANIMATED STATS
+   ============================================================ */
+function animateStats() {
+  const statNums = document.querySelectorAll('.stat-num[data-target]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      let current = 0;
+      const step = Math.ceil(target / 50);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 30);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(n => obs.observe(n));
+}
+
+/* ============================================================
+   NAVBAR SCROLL
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  // Active nav
+  const sections = ['hero','boutique','why','contact'];
+  let active = 'hero';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) active = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + active);
+  });
+});
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+function toggleMobileMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+/* ============================================================
+   PARTICLE SYSTEM
+   ============================================================ */
+function initParticles() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W = canvas.width  = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  });
+
+  const particles = Array.from({ length: 55 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H + H,
+    r: Math.random() * 2 + 0.5,
+    speed: Math.random() * 0.6 + 0.3,
+    alpha: Math.random() * 0.4 + 0.1,
+    color: Math.random() > 0.5 ? '16,185,129' : '212,168,67'
+  }));
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.y -= p.speed;
+      p.x += Math.sin(p.y * 0.01) * 0.3;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Restaurer la langue sauvegardée (défaut : 'fr')
+  const savedLang = localStorage.getItem('coop_lang') || 'fr';
+  setLang(savedLang);
+
+  updateCartUI();
+  initScrollReveal();
+  animateStats();
+  initParticles();
+});
+</script>
+</body>
+</html>
